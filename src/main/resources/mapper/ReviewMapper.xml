@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.du.movie0924.mapper.ReviewMapper">
+    <select id="findAll" resultType="Review">
+        SELECT * FROM movie_reviews ORDER BY id DESC
+    </select>
+
+    <select id="findById" parameterType="long" resultType="Review">
+        SELECT * FROM movie_reviews WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="Review" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO movie_reviews(title, watched_date, rating, review)
+        VALUES (#{title}, #{watchedDate}, #{rating}, #{review})
+    </insert>
+
+    <update id="update" parameterType="Review">
+        UPDATE movie_reviews
+        SET title = #{title},
+            watched_date = #{watchedDate},
+            rating = #{rating},
+            review = #{review}
+        where id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="long">
+        DELETE From movie_reviews where id = #{id}
+    </delete>
+</mapper>

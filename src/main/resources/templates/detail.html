@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>리뷰 상세</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <style>
+        .star-rating {
+            color: gold;
+        }
+    </style>
+</head>
+<body class="container mt-5">
+
+<h1 class="mb-4" th:text="${review.title}">리뷰 제목</h1>
+
+<p><strong>본 날짜:</strong> <span th:text="${#temporals.format(review.watchedDate, 'yyyy-MM-dd')}">2025-09-01</span></p>
+
+<p><strong>평점:</strong>
+    <span class="star-rating" th:utext="${'⭐'.repeat(review.rating)}">⭐⭐⭐</span>
+    <span th:text="'(' + ${review.rating} + ')'"></span>
+</p>
+
+<p class="border p-3" th:text="${review.review}">리뷰 내용</p>
+
+<div class="mt-4">
+    <a th:href="@{/reviews/{id}/edit(id=${review.id})}" class="btn btn-warning">수정</a>
+
+    <form th:action="@{/reviews/{id}/delete(id=${review.id})}" method="post" class="d-inline">
+        <button type="submit" class="btn btn-danger">삭제</button>
+    </form>
+
+    <a th:href="@{/reviews}" class="btn btn-secondary">목록</a>
+</div>
+
+<hr/>
+</body>
+</html>
